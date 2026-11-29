@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvnljlj77n34u"
-path="res://.godot/imported/latar_siang_pemuda.png-eb93e5b314d355ee83f4ced7b70f29a1.ctex"
+uid="uid://ioxhpo1lqupy"
+path="res://.godot/imported/Pixel Forest Vista with Waterfall.png-47aaced81c95b74c99b7ab93e949fd36.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background/Main_Menu/latar_siang_pemuda.png"
-dest_files=["res://.godot/imported/latar_siang_pemuda.png-eb93e5b314d355ee83f4ced7b70f29a1.ctex"]
+source_file="res://assets/main menu/Pixel Forest Vista with Waterfall.png"
+dest_files=["res://.godot/imported/Pixel Forest Vista with Waterfall.png-47aaced81c95b74c99b7ab93e949fd36.ctex"]
 
 [params]
 

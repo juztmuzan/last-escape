@@ -1,15 +1,37 @@
 extends CharacterBody2D
 
 
-const SPEED = 160.0
+const SPEED = 150
 const JUMP_VELOCITY = -350.0
+const ACCEL = 600
+const FRICTION = 1000
 @onready var player_ui: AnimatedSprite2D = $AnimatedSprite2D
+var spawn_position: Vector2
+var is_dead: bool = false
+var respawn_freeze_timer: float = 0.0
 
 func _ready() -> void:
+	spawn_position = global_position
 	if Controller.has_checkpoint:
 		global_position = Controller.checkpoint_position
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		var pause_layer := CanvasLayer.new()
+		pause_layer.layer = 10
+		pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+		var menu: Control = load("res://scene/pause_menu.tscn").instantiate()
+		get_tree().current_scene.add_child(pause_layer)
+		pause_layer.add_child(menu)
+		menu.show()
+		get_tree().paused = true
+
 func _physics_process(delta: float) -> void:
+
+	if respawn_freeze_timer > 0.0:
+		respawn_freeze_timer -= delta
+		velocity = Vector2.ZERO
+		return
 
 	if velocity.x > 0 or velocity.x < 0:
 		player_ui.animation = "run"
@@ -29,10 +51,39 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction:
+	var target_velocity := direction * SPEED
+	if direction != 0:
 		player_ui.flip_h = direction < 0
-		velocity.x = direction * SPEED
+		velocity.x = move_toward(velocity.x, target_velocity, ACCEL * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, target_velocity, ACCEL * delta)
 
 	move_and_slide()
+
+func die() -> void:
+	# Cegah nyawa berkurang dua kali saat kena dua spike di frame yang sama.
+	if is_dead:
+		return
+	is_dead = true
+	if Controller.lose_life():
+		call_deferred("_respawn")
+	else:
+		call_deferred("_show_game_over")
+
+func _show_game_over() -> void:
+	var game_over_layer := CanvasLayer.new()
+	game_over_layer.layer = 10
+	game_over_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	var menu: Control = load("res://scene/game_over_menu.tscn").instantiate()
+	get_tree().current_scene.add_child(game_over_layer)
+	game_over_layer.add_child(menu)
+	get_tree().paused = true
+
+func _respawn() -> void:
+	if Controller.has_checkpoint:
+		global_position = Controller.checkpoint_position
+	else:
+		global_position = spawn_position
+	velocity = Vector2.ZERO
+	is_dead = false
+	respawn_freeze_timer = 0.4

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dkf4jpuw3k8gs" path="res://script/ember_ui.gd" id="1_8rtda"]
 [ext_resource type="Texture2D" uid="uid://cbse2j8jxupu2" path="res://assets/collection/sprite-animation-64x64-8f-sheet.png" id="2_r4xqa"]
 [ext_resource type="FontFile" uid="uid://bdwf5sr20ptfm" path="res://assets/font/arcadeclassic/ARCADECLASSIC.TTF" id="3_v0u1c"]
+[ext_resource type="PackedScene" uid="uid://cihljgf1e3s4m" path="res://scene/lives_ui.tscn" id="4_lives"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wrplr"]
 atlas = ExtResource("2_r4xqa")
@@ -35,3 +36,8 @@ texture_filter = 1
 layout_mode = 2
 text = "0"
 label_settings = SubResource("LabelSettings_r4xqa")
+
+[node name="lives_ui" parent="." instance=ExtResource("4_lives")]
+layout_mode = 0
+offset_top = 70.0
+offset_bottom = 110.0

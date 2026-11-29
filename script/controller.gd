@@ -8,6 +8,19 @@ var has_checkpoint: bool = false
 var required_ember: int = 5
 var current_level_id: int = 1
 
+var lives: int = 3
+
+signal my_lives(lives : int)
+
+func lose_life() -> bool:
+	lives -= 1
+	emit_signal("my_lives", lives)
+	return lives > 0
+
+func reset_lives() -> void:
+	lives = 3
+	emit_signal("my_lives", lives)
+
 signal my_ember(ember : int)
 
 func add_ember() -> void:
@@ -32,6 +45,12 @@ func start_level(level_id: int) -> void:
 	reset_ember()
 
 func go_to_next_level() -> void:
+	# Nyawa dibawa ke level berikutnya. Jika masih punya minimal 2 nyawa,
+	# dapat bonus tambahan (nyawa_sekarang - 1) bawaan ke level berikutnya.
+	if lives >= 2:
+		var bonus: int = lives - 1
+		lives += bonus
+		emit_signal("my_lives", lives)
 	var next_id: int = current_level_id + 1
 	start_level(next_id)
 	match next_id:

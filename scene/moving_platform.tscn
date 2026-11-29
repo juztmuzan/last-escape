@@ -17,3 +17,4 @@ region_rect = Rect2(16.010681, 0, 32.21968, 9.556221)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1469060282]
 shape = SubResource("RectangleShape2D_wrplr")
+one_way_collision = true

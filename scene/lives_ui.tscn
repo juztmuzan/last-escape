@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cihljgf1e3s4m"]
+
+[ext_resource type="Script" path="res://script/lives_ui.gd" id="1_lives"]
+[ext_resource type="Texture2D" uid="uid://ca4s40k65l8r0" path="res://assets/character/player/head/player_head.png" id="1_1tkk5"]
+[ext_resource type="FontFile" uid="uid://bdwf5sr20ptfm" path="res://assets/font/arcadeclassic/ARCADECLASSIC.TTF" id="2_font"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wrplr"]
+font = ExtResource("2_font")
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[node name="lives_ui" type="Control" unique_id=408408686]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_lives")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1466706102]
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 66.0
+
+[node name="icon" type="TextureRect" parent="HBoxContainer" unique_id=1191444035]
+texture_filter = 1
+custom_minimum_size = Vector2(60, 66)
+layout_mode = 2
+texture = ExtResource("1_1tkk5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1901121174]
+texture_filter = 1
+layout_mode = 2
+text = "x3"
+label_settings = SubResource("LabelSettings_wrplr")
+vertical_alignment = 1
