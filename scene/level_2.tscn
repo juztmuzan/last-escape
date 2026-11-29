@@ -33,8 +33,6 @@
 [ext_resource type="Texture2D" uid="uid://bxyukn6ijarxu" path="res://assets/character/player/run/run_04.png" id="37_u0tq3"]
 [ext_resource type="Texture2D" uid="uid://b3iltuqygfpb7" path="res://assets/character/player/run/run_06.png" id="39_64hvb"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_owiqf"]
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rwoqf"]
 texture = ExtResource("6_nxrem")
 0:0/0 = 0
@@ -517,18 +515,10 @@ animations = [{
 radius = 4.0
 height = 24.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qr225"]
+size = Vector2(258.5, 47.5)
+
 [node name="last-escape" type="Node2D" unique_id=1757192341]
-
-[node name="killzone" type="Area2D" parent="." unique_id=1403481965]
-position = Vector2(363, 1172)
-script = ExtResource("1_4l2gv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=2055971114]
-shape = SubResource("WorldBoundaryShape2D_owiqf")
-
-[node name="Timer" type="Timer" parent="killzone" unique_id=1865903098]
-wait_time = 1.5
-one_shot = true
 
 [node name="portal" parent="." unique_id=1399439292 instance=ExtResource("2_xbcvw")]
 position = Vector2(2100, -44)
@@ -825,6 +815,75 @@ centered = false
 [node name="checkpoint3" parent="." unique_id=1982569817 instance=ExtResource("23_xgnfs")]
 position = Vector2(333, -120)
 scale = Vector2(0.5, 0.5)
+
+[node name="killzone" type="Area2D" parent="." unique_id=2065967150]
+script = ExtResource("1_4l2gv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=383578952]
+position = Vector2(728, -8)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="killzone" unique_id=2107061697]
+position = Vector2(1472, 32)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="killzone" unique_id=957877295]
+position = Vector2(2208, 64)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="killzone" unique_id=80171914]
+position = Vector2(-208, 1064)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="killzone" unique_id=2105003485]
+position = Vector2(504, 1088)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="killzone" unique_id=500056893]
+position = Vector2(744, 1088)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="killzone" unique_id=154406364]
+position = Vector2(-1144, 376)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="killzone" unique_id=1544402005]
+position = Vector2(-1480, 376)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="killzone" unique_id=183651768]
+position = Vector2(-1304, 376)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="killzone" unique_id=213564206]
+position = Vector2(-1760, 32)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="killzone" unique_id=832217518]
+position = Vector2(-2024, 32)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="killzone" unique_id=935245082]
+position = Vector2(-2256, 40)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D13" type="CollisionShape2D" parent="killzone" unique_id=1699838265]
+position = Vector2(-2504, 40)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D14" type="CollisionShape2D" parent="killzone" unique_id=1768120280]
+position = Vector2(-2752, 48)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D15" type="CollisionShape2D" parent="killzone" unique_id=1089069485]
+position = Vector2(-2968, 40)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="CollisionShape2D16" type="CollisionShape2D" parent="killzone" unique_id=345574846]
+position = Vector2(-3624, 32)
+shape = SubResource("RectangleShape2D_qr225")
+
+[node name="Timer" type="Timer" parent="killzone" unique_id=874177092]
 
 [connection signal="body_entered" from="killzone" to="killzone" method="_on_body_entered"]
 [connection signal="timeout" from="killzone/Timer" to="killzone" method="_on_timer_timeout"]

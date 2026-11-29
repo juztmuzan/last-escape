@@ -10,6 +10,13 @@ var spawn_position: Vector2
 var is_dead: bool = false
 var respawn_freeze_timer: float = 0.0
 
+# Coyote time: boleh lompat sebentar setelah keluar platform.
+@export var coyote_time: float = 0.1
+var coyote_timer: float = 0.0
+# Jump buffer: ingat tekan lompat sebentar sebelum menyentuh tanah.
+@export var jump_buffer_time: float = 0.1
+var jump_buffer_timer: float = 0.0
+
 func _ready() -> void:
 	spawn_position = global_position
 	if Controller.has_checkpoint:
@@ -44,9 +51,25 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		player_ui.animation = "jump"
 
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	# Coyote time: reset timer saat di tanah, hitung mundur saat di udara.
+	if is_on_floor():
+		coyote_timer = coyote_time
+	else:
+		coyote_timer = max(coyote_timer - delta, 0.0)
+
+	# Jump buffer: simpan tekanan tombol lalu jalankan saat menyentuh tanah
+	# atau masih dalam coyote time.
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer_timer = jump_buffer_time
+	if jump_buffer_timer > 0.0:
+		jump_buffer_timer -= delta
+		if is_on_floor() or coyote_timer > 0.0:
+			velocity.y = JUMP_VELOCITY
+			jump_buffer_timer = 0.0
+
+	# Variable jump height: lepaskan tombol saat naik untuk melompat lebih rendah.
+	if Input.is_action_just_released("jump") and velocity.y < 0:
+		velocity.y *= 0.5
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -56,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		player_ui.flip_h = direction < 0
 		velocity.x = move_toward(velocity.x, target_velocity, ACCEL * delta)
 	else:
-		velocity.x = move_toward(velocity.x, target_velocity, ACCEL * delta)
+		velocity.x = move_toward(velocity.x, target_velocity, FRICTION * delta)
 
 	move_and_slide()
 
