@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3enyv706hieg"
-path="res://.godot/imported/04_asap.png-c6cdcc66739b23a240478683cc79c0d9.ctex"
+uid="uid://den2jex5m56l6"
+path="res://.godot/imported/03_api_gabungan.png-d2cf178d78d01d9f78f55261f3a27ce0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/background/Level_2/04_asap.png"
-dest_files=["res://.godot/imported/04_asap.png-c6cdcc66739b23a240478683cc79c0d9.ctex"]
+source_file="res://assets/background/Level_2/03_api_gabungan.png"
+dest_files=["res://.godot/imported/03_api_gabungan.png-d2cf178d78d01d9f78f55261f3a27ce0.ctex"]
 
 [params]
 
