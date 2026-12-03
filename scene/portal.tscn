@@ -6,14 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://c6boxuiow6act" path="res://assets/portal/fire.png" id="3_q5eg8"]
 [ext_resource type="FontFile" uid="uid://bdwf5sr20ptfm" path="res://assets/font/arcadeclassic/ARCADECLASSIC.TTF" id="5_q5eg8"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u3hp6"]
-atlas = ExtResource("1_cfsmh")
-region = Rect2(0, 0, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c6xy5"]
-atlas = ExtResource("1_cfsmh")
-region = Rect2(256, 0, 256, 256)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_3gwi4"]
 atlas = ExtResource("1_cfsmh")
 region = Rect2(512, 0, 256, 256)
@@ -98,23 +90,9 @@ region = Rect2(256, 1024, 256, 256)
 atlas = ExtResource("1_cfsmh")
 region = Rect2(512, 1024, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xtegl"]
-atlas = ExtResource("1_cfsmh")
-region = Rect2(768, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_nxurc"]
-atlas = ExtResource("1_cfsmh")
-region = Rect2(1024, 1024, 256, 256)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_wrplr"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u3hp6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c6xy5")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3gwi4")
 }, {
@@ -177,16 +155,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_8mxs6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xtegl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nxurc")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 15.0
 }]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nlem4"]
@@ -273,22 +245,6 @@ region = Rect2(1024, 768, 256, 256)
 atlas = ExtResource("2_vtg32")
 region = Rect2(0, 1024, 256, 256)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8vriq"]
-atlas = ExtResource("2_vtg32")
-region = Rect2(256, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lmjs5"]
-atlas = ExtResource("2_vtg32")
-region = Rect2(512, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e7sdy"]
-atlas = ExtResource("2_vtg32")
-region = Rect2(768, 1024, 256, 256)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0xlh6"]
-atlas = ExtResource("2_vtg32")
-region = Rect2(1024, 1024, 256, 256)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_owiqf"]
 animations = [{
 "frames": [{
@@ -354,22 +310,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_boxov")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_8vriq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lmjs5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e7sdy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0xlh6")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 15.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wrplr"]
@@ -384,8 +328,6 @@ script = ExtResource("1_vtg32")
 [node name="Base" type="AnimatedSprite2D" parent="." unique_id=95617717]
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_wrplr")
-frame = 22
-frame_progress = 0.79954386
 
 [node name="Active" type="AnimatedSprite2D" parent="." unique_id=1079968463]
 scale = Vector2(0.3, 0.3)

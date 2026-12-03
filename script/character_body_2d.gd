@@ -6,9 +6,11 @@ const JUMP_VELOCITY = -350.0
 const ACCEL = 600
 const FRICTION = 1000
 @onready var player_ui: AnimatedSprite2D = $AnimatedSprite2D
+var interaction_label: Label
 var spawn_position: Vector2
 var is_dead: bool = false
 var respawn_freeze_timer: float = 0.0
+var interaction_count: int = 0
 
 # Coyote time: boleh lompat sebentar setelah keluar platform.
 @export var coyote_time: float = 0.1
@@ -21,6 +23,10 @@ func _ready() -> void:
 	spawn_position = global_position
 	if Controller.has_checkpoint:
 		global_position = Controller.checkpoint_position
+	add_to_group("player")
+	interaction_label = get_node_or_null("InteractionLabel")
+	if interaction_label:
+		interaction_label.visible = false
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
@@ -110,3 +116,18 @@ func _respawn() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
 	respawn_freeze_timer = 0.4
+
+func show_interaction_prompt(text: String) -> void:
+	if not interaction_label:
+		return
+	interaction_count += 1
+	if interaction_count == 1:
+		interaction_label.text = text
+		interaction_label.visible = true
+
+func hide_interaction_prompt() -> void:
+	if not interaction_label:
+		return
+	interaction_count -= 1
+	if interaction_count <= 0:
+		interaction_label.visible = false

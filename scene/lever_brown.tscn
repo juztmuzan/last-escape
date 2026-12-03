@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dpdlvb5r4mqiu"]
+
+[ext_resource type="Script" uid="uid://co1g5v04gwxbm" path="res://script/lever_color.gd" id="1_dgax5"]
+[ext_resource type="Texture2D" uid="uid://bx3bnwgg61r84" path="res://assets/lever/dirt/dirt_lever_left.png" id="1_ownox"]
+[ext_resource type="Texture2D" uid="uid://btnvro6wknwbv" path="res://assets/lever/dirt/dirt_lever_right.png" id="2_pnsv4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrplr"]
+size = Vector2(16, 16)
+
+[node name="lever_brown" type="Area2D" unique_id=1238415389]
+script = ExtResource("1_dgax5")
+color = &"coklat"
+active_texture = ExtResource("2_pnsv4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=87441105]
+shape = SubResource("RectangleShape2D_wrplr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1362034791]
+texture_filter = 1
+texture = ExtResource("1_ownox")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

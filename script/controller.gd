@@ -55,4 +55,9 @@ func go_to_next_level() -> void:
 	start_level(next_id)
 	match next_id:
 		2: get_tree().change_scene_to_file("res://scene/level_2.tscn")
-		3: get_tree().change_scene_to_file("res://scene/level_3.tscn")
+
+func on_lever_activated(color: StringName) -> void:
+	var platforms := get_tree().get_nodes_in_group("lever_platform")
+	for platform in platforms:
+		if platform.get("color") == color:
+			platform.unlock_platform()

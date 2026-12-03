@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cho3rhvukr513"]
+
+[ext_resource type="Script" uid="uid://co1g5v04gwxbm" path="res://script/lever_color.gd" id="1_ix2xd"]
+[ext_resource type="Texture2D" uid="uid://brvvecw5l1noc" path="res://assets/lever/grass/grass_lever_left.png" id="1_xwsdw"]
+[ext_resource type="Texture2D" uid="uid://cww5a86bcglbq" path="res://assets/lever/grass/grass_lever_right.png" id="2_uvogl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrplr"]
+size = Vector2(16, 16)
+
+[node name="lever_green" type="Area2D" unique_id=123458399]
+script = ExtResource("1_ix2xd")
+color = &"hijau"
+active_texture = ExtResource("2_uvogl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=181064131]
+shape = SubResource("RectangleShape2D_wrplr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1277315684]
+texture_filter = 1
+position = Vector2(0, -4.172325e-07)
+texture = ExtResource("1_xwsdw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

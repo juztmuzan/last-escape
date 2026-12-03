@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cuwi35h2laati"]
+
+[ext_resource type="Script" uid="uid://co1g5v04gwxbm" path="res://script/lever_color.gd" id="1_bh3of"]
+[ext_resource type="Texture2D" uid="uid://b8hmsn37hqolr" path="res://assets/lever/ice/ice_lever_left.png" id="1_dw3tw"]
+[ext_resource type="Texture2D" uid="uid://ialvej1in8de" path="res://assets/lever/ice/ice_lever_right.png" id="2_jvans"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5kb5"]
+size = Vector2(16, 16)
+
+[node name="lever_blue" type="Area2D" unique_id=762417211]
+script = ExtResource("1_bh3of")
+color = &"biru"
+active_texture = ExtResource("2_jvans")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1424391984]
+shape = SubResource("RectangleShape2D_u5kb5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=212492107]
+texture_filter = 1
+texture = ExtResource("1_dw3tw")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

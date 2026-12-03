@@ -39,10 +39,9 @@ func try_open() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		player_near = true
-		prompt.text = "Tekan E"
-		prompt.visible = true
+		body.show_interaction_prompt("Tekan E")
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D:
 		player_near = false
-		prompt.visible = false
+		body.hide_interaction_prompt()

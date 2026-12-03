@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dr1ua5r7mdhbd"]
+
+[ext_resource type="Texture2D" uid="uid://d0td0kecnj3ok" path="res://assets/tileset/platforms_restyled_godot.png" id="1_0dc5q"]
+[ext_resource type="Script" uid="uid://vf345f6p3qq" path="res://script/moving_platform.gd" id="1_ttxdm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wrplr"]
+size = Vector2(32, 9)
+
+[node name="platform_green" type="AnimatableBody2D" unique_id=921164230 groups=["lever_platform"]]
+script = ExtResource("1_ttxdm")
+color = &"hijau"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=393341528]
+texture_filter = 1
+texture = ExtResource("1_0dc5q")
+region_enabled = true
+region_rect = Rect2(16, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=886660105]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_wrplr")
+one_way_collision = true

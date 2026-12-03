@@ -7,11 +7,14 @@ extends Camera2D
 @export var min_y: float = -600.0
 @export var max_y: float = 450.0
 @export var smoothing_speed: float = 8.0
+@export var respawn_delay: float = 1.0
+
 ## Jarak cek tanah di bawah player. Kalau jatuh dan tidak ada tanah sejauh ini, kamera berhenti turun.
 @export var ground_check_distance: float = 300.0
 
 var target_y: float = 0.0
 var was_dead: bool = false
+var respawn_timer: float = 0.0
 
 func _ready() -> void:
 	target_y = clamp(player.global_position.y, min_y, max_y)
@@ -19,6 +22,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if player.is_dead:
 		was_dead = true
+		respawn_timer = respawn_delay
+		return
+
+	if respawn_timer > 0.0:
+		respawn_timer -= delta
 		return
 
 	var target_x: float = clamp(player.global_position.x, min_x, max_x)
@@ -29,11 +37,7 @@ func _physics_process(delta: float) -> void:
 
 	if was_dead:
 		was_dead = false
-		target_y = clamp(player.global_position.y, min_y, max_y)
-		global_position = Vector2(target_x, target_y)
 		reset_smoothing()
-		reset_physics_interpolation()
-		return
 
 	global_position = global_position.lerp(target_position, smoothing_speed * delta)
 

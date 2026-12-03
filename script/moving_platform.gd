@@ -2,15 +2,25 @@ extends AnimatableBody2D
 
 @export var travel: Vector2 = Vector2(80, 0)
 @export var duration: float = 2.5
+@export var needs_lever: bool = true
+@export var color: StringName
 
 var start: Vector2
 var timer: float = 0.0
 var going: bool = true
+var unlocked: bool = false
 
 func _ready() -> void:
 	start = global_position
+	if needs_lever:
+		unlocked = false
+		add_to_group("lever_platform")
+	else:
+		unlocked = true
 
 func _process(delta: float) -> void:
+	if not unlocked:
+		return
 	timer += delta
 	var t := timer / duration
 	if t >  1.0:
@@ -23,3 +33,13 @@ func _process(delta: float) -> void:
 	if timer >= duration:
 		timer = 0.0
 		going = not going
+
+func unlock_platform(_color: StringName) -> void:
+	unlocked = true
+
+func lock_platform(_color: StringName) -> void:
+	unlocked = false
+
+
+func _on_lever_brown_deactivated(color: StringName) -> void:
+	pass # Replace with function body.

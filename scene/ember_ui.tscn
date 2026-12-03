@@ -12,6 +12,8 @@ region = Rect2(2, 2, 60.800003, 64)
 [sub_resource type="LabelSettings" id="LabelSettings_r4xqa"]
 font = ExtResource("3_v0u1c")
 font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
 
 [node name="ember ui" type="Control" unique_id=841531484]
 layout_mode = 3
@@ -37,7 +39,7 @@ layout_mode = 2
 text = "0"
 label_settings = SubResource("LabelSettings_r4xqa")
 
-[node name="lives_ui" parent="." instance=ExtResource("4_lives")]
+[node name="lives_ui" parent="." unique_id=2110462101 instance=ExtResource("4_lives")]
 layout_mode = 0
 offset_top = 70.0
 offset_bottom = 110.0
