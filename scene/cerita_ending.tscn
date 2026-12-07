@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scene/intro.tscn" id="1_intro"]
+[ext_resource type="Texture2D" path="res://assets/cerita/ending_1.png" id="2_gambar1"]
+[ext_resource type="Texture2D" path="res://assets/cerita/ending_2.png" id="3_gambar2"]
+[ext_resource type="Texture2D" path="res://assets/cerita/ending_3.png" id="4_gambar3"]
+[ext_resource type="Texture2D" path="res://assets/cerita/ending_4.png" id="5_gambar4"]
+
+[node name="cerita_ending" instance=ExtResource("1_intro")]
+slides = Array[String](["Air dari ember terakhir mengguyur portal di ujung pulau. Kali ini apinya benar-benar padam, dan cahaya biru kembali berputar di dalamnya.", "Tidak ada lagi api yang menghalangi. Pemuda itu menoleh sekali ke hutan yang terbakar, lalu melangkah masuk.", "Saat membuka mata, ia berdiri di tempat yang asing. Udaranya sejuk, langitnya biru, dan pepohonan hijau tumbuh lebat di sekelilingnya. Ia akhirnya selamat.", "TAMAT. Terima kasih sudah bermain Last Escape!"])
+gambar_slide = Array[Texture2D]([ExtResource("2_gambar1"), ExtResource("3_gambar2"), ExtResource("4_gambar3"), ExtResource("5_gambar4")])
+next_scene = "res://scene/kredit_menu.tscn"
+
+[node name="Gambar" parent="Bingkai" index="0"]
+texture = ExtResource("2_gambar1")
+
+[node name="Teks" parent="KotakTeks" index="0"]
+text = "Air dari ember terakhir mengguyur portal di ujung pulau. Kali ini apinya benar-benar padam, dan cahaya biru kembali berputar di dalamnya."

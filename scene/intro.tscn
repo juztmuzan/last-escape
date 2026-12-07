@@ -46,6 +46,7 @@ mouse_filter = 2
 theme = ExtResource("1_80ywi")
 script = ExtResource("2_h86oa")
 gambar_slide = Array[Texture2D]([ExtResource("3_3rl4h"), ExtResource("4_4k0w2"), ExtResource("5_ojq7p"), ExtResource("6_e2qfy"), ExtResource("7_jkrpu"), ExtResource("8_uko4x")])
+next_scene = "res://scene/kontrol.tscn"
 
 [node name="bg_hitam" type="ColorRect" parent="." unique_id=1413860509]
 layout_mode = 1
