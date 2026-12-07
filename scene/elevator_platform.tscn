@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dcu40uo5wi7se"]
+
+[ext_resource type="Script" uid="uid://dco5svwgak0t" path="res://script/elevator_platform.gd" id="1_w4mr0"]
+[ext_resource type="Texture2D" uid="uid://dpi6t0thc4jel" path="res://assets/lift/elevator_lift.png" id="2_spacf"]
+[ext_resource type="Texture2D" uid="uid://mtornctv7lyb" path="res://assets/lift/elevator_lamp.png" id="3_4fdcd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ig7py"]
+size = Vector2(64, 8)
+
+[node name="ElevatorPlatform" type="AnimatableBody2D" unique_id=497005953]
+script = ExtResource("1_w4mr0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1346386830]
+texture_filter = 1
+texture = ExtResource("2_spacf")
+region_rect = Rect2(16, 0, 32, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1901240705]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_ig7py")
+one_way_collision = true
+
+[node name="Lamps" type="Node2D" parent="." unique_id=1505336542]
+texture_filter = 1
+
+[node name="Lamp1" type="Sprite2D" parent="Lamps" unique_id=1803159174]
+texture_filter = 1
+position = Vector2(-16, 1)
+texture = ExtResource("3_4fdcd")
+hframes = 3
+
+[node name="Lamp2" type="Sprite2D" parent="Lamps" unique_id=362598201]
+texture_filter = 1
+position = Vector2(0, 1)
+texture = ExtResource("3_4fdcd")
+hframes = 3
+
+[node name="Lamp3" type="Sprite2D" parent="Lamps" unique_id=106212703]
+texture_filter = 1
+position = Vector2(16, 1)
+texture = ExtResource("3_4fdcd")
+hframes = 3

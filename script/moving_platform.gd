@@ -4,6 +4,7 @@ extends AnimatableBody2D
 @export var duration: float = 2.5
 @export var needs_lever: bool = true
 @export var color: StringName
+@export var target_position: Vector2 = Vector2(0, 0)
 
 var start: Vector2
 var timer: float = 0.0
@@ -40,6 +41,5 @@ func unlock_platform(_color: StringName) -> void:
 func lock_platform(_color: StringName) -> void:
 	unlocked = false
 
-
-func _on_lever_brown_deactivated(color: StringName) -> void:
-	pass # Replace with function body.
+func reposition(_color: StringName) -> void:
+	global_position = target_position

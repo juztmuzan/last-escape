@@ -14,3 +14,8 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Backup lokal sebelum edit (jangan di-commit)
+.backup_claude_*/
+?*.backup_*
+?*.bak_*

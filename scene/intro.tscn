@@ -1,58 +1,157 @@
-[gd_scene format=3 uid="uid://dgpavjc1wx22s"]
+[gd_scene format=3]
 
-[ext_resource type="Theme" uid="uid://cxlt7n7d8b1fu" path="res://assets/font/default_theme.tres" id="1_srnjo"]
-[ext_resource type="Script" uid="uid://3708lsf37n77" path="res://script/intro.gd" id="1_yv8ol"]
-[ext_resource type="FontFile" uid="uid://bdwf5sr20ptfm" path="res://assets/font/arcadeclassic/ARCADECLASSIC.TTF" id="2_srnjo"]
+[ext_resource type="Theme" path="res://assets/font/default_theme.tres" id="1_80ywi"]
+[ext_resource type="Script" path="res://script/intro.gd" id="2_h86oa"]
+[ext_resource type="Texture2D" path="res://assets/cerita/intro_1.png" id="3_3rl4h"]
+[ext_resource type="Texture2D" path="res://assets/cerita/intro_2.png" id="4_4k0w2"]
+[ext_resource type="Texture2D" path="res://assets/cerita/intro_3.png" id="5_ojq7p"]
+[ext_resource type="Texture2D" path="res://assets/cerita/intro_4.png" id="6_e2qfy"]
+[ext_resource type="Texture2D" path="res://assets/cerita/intro_5.png" id="7_jkrpu"]
+[ext_resource type="Texture2D" path="res://assets/cerita/intro_6.png" id="8_uko4x"]
+[ext_resource type="FontFile" path="res://assets/font/pixelifysans/PixelifySans.ttf" id="9_xfjbm"]
+[ext_resource type="AudioStream" path="res://assets/sfx/blip_teks.wav" id="10_mbdny"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_wrplr"]
-font = ExtResource("2_srnjo")
-font_size = 24
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bv5vb"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.96, 0.95, 0.91, 1)
 
-[node name="intro" type="Control" unique_id=1523375014]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2ddn"]
+bg_color = Color(0.04, 0.04, 0.09, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.96, 0.95, 0.91, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kkpjs"]
+line_spacing = 4.0
+font = ExtResource("9_xfjbm")
+font_size = 26
+font_color = Color(0.96, 0.95, 0.91, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3cfdj"]
+font = ExtResource("9_xfjbm")
+font_color = Color(0.55, 0.55, 0.6, 1)
+
+[node name="intro" type="Control" unique_id=16225418]
 layout_mode = 3
-anchors_preset = 15
+anchors_preset = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_srnjo")
-script = ExtResource("1_yv8ol")
+mouse_filter = 2
+theme = ExtResource("1_80ywi")
+script = ExtResource("2_h86oa")
+gambar_slide = Array[Texture2D]([ExtResource("3_3rl4h"), ExtResource("4_4k0w2"), ExtResource("5_ojq7p"), ExtResource("6_e2qfy"), ExtResource("7_jkrpu"), ExtResource("8_uko4x")])
 
-[node name="bg_hitam" type="ColorRect" parent="." unique_id=1870694242]
+[node name="bg_hitam" type="ColorRect" parent="." unique_id=1413860509]
 layout_mode = 1
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="lbl_teks" type="Label" parent="." unique_id=885157995]
-custom_minimum_size = Vector2(700, 0)
+[node name="Bingkai" type="Panel" parent="." unique_id=1671541498]
 layout_mode = 1
-anchors_preset = 15
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -328.0
+offset_top = 20.0
+offset_right = 328.0
+offset_bottom = 396.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bv5vb")
+
+[node name="Gambar" type="TextureRect" parent="Bingkai" unique_id=1081789181]
+texture_filter = 1
+layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-label_settings = SubResource("LabelSettings_wrplr")
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+mouse_filter = 2
+texture = ExtResource("3_3rl4h")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="btn_lewat" type="Button" parent="." unique_id=210276854]
+[node name="KotakTeks" type="Panel" parent="." unique_id=1947051374]
 layout_mode = 1
-anchors_preset = 3
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -448.0
+offset_top = 412.0
+offset_right = 448.0
+offset_bottom = 572.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h2ddn")
+
+[node name="Teks" type="Label" parent="KotakTeks" unique_id=1649288910]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 20.0
+offset_right = -26.0
+offset_bottom = -20.0
+text = "Di sebuah pulau yang dahulu indah, hiduplah seorang pemuda yang menjalani kehidupan sederhana. Hutan lebat, pepohonan hijau, dan sungai jernih membuat pulau itu nyaman dihuni."
+label_settings = SubResource("LabelSettings_kkpjs")
+autowrap_mode = 3
+
+[node name="TandaLanjut" type="Polygon2D" parent="KotakTeks" unique_id=8213726]
+position = Vector2(858, 128)
+color = Color(0.96, 0.95, 0.91, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 8, 10)
+
+[node name="Titik" type="HBoxContainer" parent="." unique_id=2061057860]
+layout_mode = 1
+anchor_right = 1.0
+offset_top = 590.0
+offset_bottom = 600.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Petunjuk" type="Label" parent="." unique_id=1513066892]
+layout_mode = 1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -38.0
+offset_right = 320.0
+offset_bottom = -14.0
+text = "E / Spasi / Klik : lanjut"
+label_settings = SubResource("LabelSettings_3cfdj")
+
+[node name="btn_lewat" type="Button" parent="." unique_id=1741964892]
+layout_mode = 1
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -60.0
-offset_top = -31.0
-grow_horizontal = 0
-grow_vertical = 0
-text = "Lewati"
+offset_left = -140.0
+offset_top = -46.0
+offset_right = -14.0
+offset_bottom = -10.0
+focus_mode = 0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.66, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.7, 0.2, 1)
+theme_override_colors/font_hover_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+text = "LEWATI"
+flat = true
 
-[node name="timer_ketik" type="Timer" parent="." unique_id=392137233]
-wait_time = 0.1
-one_shot = true
+[node name="Fade" type="ColorRect" parent="." unique_id=1549934115]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Blip" type="AudioStreamPlayer" parent="." unique_id=1565199044]
+stream = ExtResource("10_mbdny")
+volume_db = -8.0
