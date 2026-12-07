@@ -11,6 +11,8 @@ var spawn_position: Vector2
 var is_dead: bool = false
 var respawn_freeze_timer: float = 0.0
 var interaction_count: int = 0
+# true selama cutscene: player tidak bisa digerakkan (gravitasi tetap jalan)
+var input_locked: bool = false
 
 # Coyote time: boleh lompat sebentar setelah keluar platform.
 @export var coyote_time: float = 0.1
@@ -65,7 +67,7 @@ func _physics_process(delta: float) -> void:
 
 	# Jump buffer: simpan tekanan tombol lalu jalankan saat menyentuh tanah
 	# atau masih dalam coyote time.
-	if Input.is_action_just_pressed("jump"):
+	if not input_locked and Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = jump_buffer_time
 	if jump_buffer_timer > 0.0:
 		jump_buffer_timer -= delta
@@ -79,7 +81,7 @@ func _physics_process(delta: float) -> void:
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("move_left", "move_right")
+	var direction := 0.0 if input_locked else Input.get_axis("move_left", "move_right")
 	var target_velocity := direction * SPEED
 	if direction != 0:
 		player_ui.flip_h = direction < 0
@@ -116,6 +118,7 @@ func _respawn() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
 	respawn_freeze_timer = 0.4
+	Controller.player_respawned.emit()
 
 func show_interaction_prompt(text: String) -> void:
 	if not interaction_label:

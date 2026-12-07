@@ -11,6 +11,7 @@ var current_level_id: int = 1
 var lives: int = 3
 
 signal my_lives(lives : int)
+signal player_respawned
 
 func lose_life() -> bool:
 	lives -= 1
@@ -45,16 +46,13 @@ func start_level(level_id: int) -> void:
 	reset_ember()
 
 func go_to_next_level() -> void:
-	# Nyawa dibawa ke level berikutnya. Jika masih punya minimal 2 nyawa,
-	# dapat bonus tambahan (nyawa_sekarang - 1) bawaan ke level berikutnya.
-	if lives >= 2:
-		var bonus: int = lives - 1
-		lives += bonus
-		emit_signal("my_lives", lives)
+	# Setiap masuk level baru, nyawa kembali penuh (3)
+	reset_lives()
 	var next_id: int = current_level_id + 1
 	start_level(next_id)
 	match next_id:
-		2: get_tree().change_scene_to_file("res://scene/level_2.tscn")
+		# Cerita penghubung dulu, cerita_level2 lalu membuka level_2 sendiri
+		2: get_tree().change_scene_to_file("res://scene/cerita_level2.tscn")
 
 func on_lever_activated(color: StringName) -> void:
 	var platforms := get_tree().get_nodes_in_group("lever_platform")
