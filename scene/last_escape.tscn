@@ -329,7 +329,7 @@ position = Vector2(-3358, 115)
 script = ExtResource("1_jo002")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="killzone" unique_id=1442990465]
-position = Vector2(220, 40)
+position = Vector2(165, 49)
 shape = SubResource("RectangleShape2D_7cx48")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="killzone" unique_id=437209077]

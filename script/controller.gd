@@ -53,6 +53,8 @@ func go_to_next_level() -> void:
 	match next_id:
 		# Cerita penghubung dulu, cerita_level2 lalu membuka level_2 sendiri
 		2: get_tree().change_scene_to_file("res://scene/cerita_level2.tscn")
+		# Level 2 selesai: cerita penutup, lalu layar kredit
+		3: get_tree().change_scene_to_file("res://scene/cerita_ending.tscn")
 
 func on_lever_activated(color: StringName) -> void:
 	var platforms := get_tree().get_nodes_in_group("lever_platform")

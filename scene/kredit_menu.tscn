@@ -2,11 +2,53 @@
 
 [ext_resource type="Script" uid="uid://cficvfl3jjrnw" path="res://script/kredit_menu.gd" id="1_kredit"]
 [ext_resource type="Theme" uid="uid://cxlt7n7d8b1fu" path="res://assets/font/default_theme.tres" id="1_theme"]
-[ext_resource type="FontFile" uid="uid://bdwf5sr20ptfm" path="res://assets/font/arcadeclassic/ARCADECLASSIC.TTF" id="2_font"]
+[ext_resource type="FontFile" uid="uid://cscu1awla5geg" path="res://assets/font/pixelifysans/PixelifySans.ttf" id="3_3n54v"]
+[ext_resource type="FontFile" uid="uid://bdwf5sr20ptfm" path="res://assets/font/arcadeclassic/ARCADECLASSIC.TTF" id="4_arcade"]
+[ext_resource type="Texture2D" uid="uid://ioxhpo1lqupy" path="res://assets/main menu/Pixel Forest Vista with Waterfall.png" id="5_latar"]
+[ext_resource type="Texture2D" uid="uid://c4wxheu8ptf1f" path="res://assets/main menu/Last Escape_ Pixel Quest.png" id="6_logo"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_kredit"]
-font = ExtResource("2_font")
+[sub_resource type="FontVariation" id="FontVariation_tanpa_ligatur"]
+base_font = ExtResource("3_3n54v")
+opentype_features = {
+1818847073: 0
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_kunci"]
+font = SubResource("FontVariation_tanpa_ligatur")
 font_size = 24
+font_color = Color(0.937, 0.784, 0.353, 1)
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nilai"]
+font = SubResource("FontVariation_tanpa_ligatur")
+font_size = 24
+font_color = Color(0.95, 0.95, 0.95, 1)
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul"]
+font = ExtResource("4_arcade")
+font_size = 32
+font_color = Color(0.122, 0.165, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxPanel"]
+bg_color = Color(0.122, 0.165, 0.22, 0.94)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.937, 0.784, 0.353, 1)
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxHeader"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(0.937, 0.784, 0.353, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxBtnNormal"]
 content_margin_left = 4.0
@@ -75,64 +117,195 @@ grow_vertical = 2
 theme = ExtResource("1_theme")
 script = ExtResource("1_kredit")
 
-[node name="title" type="Label" parent="." unique_id=500199513]
+[node name="Latar" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -150.0
-offset_right = 100.0
-offset_bottom = -110.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_right = 218.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_latar")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Gelap" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.06, 0.1, 0.55)
+
+[node name="Tata" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Logo" type="TextureRect" parent="Tata"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Panel" type="PanelContainer" parent="Tata"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxPanel")
+
+[node name="Susun" type="VBoxContainer" parent="Tata/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="PanelContainer" parent="Tata/Panel/Susun"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxHeader")
+
+[node name="Judul" type="Label" parent="Tata/Panel/Susun/Header"]
+layout_mode = 2
 text = "KREDIT"
-label_settings = SubResource("LabelSettings_kredit")
-horizontal_alignment = 1
-vertical_alignment = 1
+label_settings = SubResource("LabelSettings_judul")
 
-[node name="info" type="Label" parent="." unique_id=1415269363]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -50.0
-offset_right = 200.0
-offset_bottom = 50.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Game: Last Escape
-Pembuat: ANAK MAMAH TEAM
-Mata Kuliah: UAS
-Engine: Godot 4.7.2
-Font: ARCADECLASSIC.TTF
-Musik: backsound"
-label_settings = SubResource("LabelSettings_kredit")
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Isi" type="MarginContainer" parent="Tata/Panel/Susun"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
 
-[node name="btn_kembali" type="Button" parent="." unique_id=1311601717]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -75.0
-offset_top = 156.0
-offset_right = 75.0
-offset_bottom = 216.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Kembali"
+[node name="Daftar" type="GridContainer" parent="Tata/Panel/Susun/Isi"]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="KunciGame" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Game"
+label_settings = SubResource("LabelSettings_kunci")
+
+[node name="NilaiGame" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Last Escape"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="KunciPembuat" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Pembuat"
+label_settings = SubResource("LabelSettings_kunci")
+
+[node name="NilaiPembuat" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "ANAK MAMAH TEAM"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="KunciAnggota" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Anggota"
+label_settings = SubResource("LabelSettings_kunci")
+
+[node name="NilaiAnggota" type="GridContainer" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+theme_override_constants/h_separation = 28
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Nama1" type="Label" parent="Tata/Panel/Susun/Isi/Daftar/NilaiAnggota"]
+layout_mode = 2
+text = "Muhammad Naufal"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="Nama2" type="Label" parent="Tata/Panel/Susun/Isi/Daftar/NilaiAnggota"]
+layout_mode = 2
+text = "Irfan Arifin"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="Nama3" type="Label" parent="Tata/Panel/Susun/Isi/Daftar/NilaiAnggota"]
+layout_mode = 2
+text = "Rahel Sinaga"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="Nama4" type="Label" parent="Tata/Panel/Susun/Isi/Daftar/NilaiAnggota"]
+layout_mode = 2
+text = "Aulia Rahmah"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="KunciMatkul" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Mata Kuliah"
+label_settings = SubResource("LabelSettings_kunci")
+
+[node name="NilaiMatkul" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Berpikir Komputasional"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="KunciEngine" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Engine"
+label_settings = SubResource("LabelSettings_kunci")
+
+[node name="NilaiEngine" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Godot 4.7.2"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="KunciFont" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Font"
+label_settings = SubResource("LabelSettings_kunci")
+
+[node name="NilaiFont" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "ARCADECLASSIC dan Pixelify Sans"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="KunciMusik" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "Musik"
+label_settings = SubResource("LabelSettings_kunci")
+
+[node name="NilaiMusik" type="Label" parent="Tata/Panel/Susun/Isi/Daftar"]
+layout_mode = 2
+text = "chiptune orisinal"
+label_settings = SubResource("LabelSettings_nilai")
+
+[node name="btn_kembali" type="Button" parent="Tata" unique_id=1311601717]
+texture_filter = 1
+custom_minimum_size = Vector2(240, 56)
+layout_mode = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_styles/normal = SubResource("StyleBoxBtnNormal")
 theme_override_styles/pressed = SubResource("StyleBoxBtnPressed")
 theme_override_styles/hover = SubResource("StyleBoxBtnHover")
+text = "KEMBALI"
 
-[connection signal="pressed" from="btn_kembali" to="." method="_on_btn_kembali_pressed"]
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[connection signal="pressed" from="Tata/btn_kembali" to="." method="_on_btn_kembali_pressed"]

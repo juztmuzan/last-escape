@@ -40,6 +40,8 @@ func _input(event: InputEvent) -> void:
 		pause_layer.add_child(menu)
 		menu.show()
 		get_tree().paused = true
+		# Tombol ini sudah dipakai untuk membuka pause, jangan sampai ikut menutupnya lagi
+		get_viewport().set_input_as_handled()
 
 func _physics_process(delta: float) -> void:
 

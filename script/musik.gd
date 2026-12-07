@@ -11,6 +11,7 @@ const LAGU := {
 	"res://scene/last_escape.tscn": preload("res://assets/Music/musik_level1.wav"),
 	"res://scene/cerita_level2.tscn": preload("res://assets/Music/musik_cerita_level2.wav"),
 	"res://scene/level_2.tscn": preload("res://assets/Music/musik_level2.wav"),
+	"res://scene/cerita_ending.tscn": preload("res://assets/Music/musik_ending.wav"),
 }
 const LAMA_PUDAR := 0.6
 const VOLUME_DIAM := -40.0
