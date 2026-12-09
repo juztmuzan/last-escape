@@ -39,7 +39,7 @@ font_color = Color(0.55, 0.55, 0.6, 1)
 
 [node name="intro" type="Control" unique_id=16225418]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -50,6 +50,7 @@ next_scene = "res://scene/kontrol.tscn"
 
 [node name="bg_hitam" type="ColorRect" parent="." unique_id=1413860509]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
@@ -57,6 +58,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="Bingkai" type="Panel" parent="." unique_id=1671541498]
 layout_mode = 1
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -328.0
@@ -69,6 +71,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_bv5vb")
 [node name="Gambar" type="TextureRect" parent="Bingkai" unique_id=1081789181]
 texture_filter = 1
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 8.0
@@ -82,6 +85,7 @@ stretch_mode = 5
 
 [node name="KotakTeks" type="Panel" parent="." unique_id=1947051374]
 layout_mode = 1
+anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -448.0
@@ -93,6 +97,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_h2ddn")
 
 [node name="Teks" type="Label" parent="KotakTeks" unique_id=1649288910]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 26.0
@@ -110,6 +115,7 @@ polygon = PackedVector2Array(0, 0, 16, 0, 8, 10)
 
 [node name="Titik" type="HBoxContainer" parent="." unique_id=2061057860]
 layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 offset_top = 590.0
 offset_bottom = 600.0
@@ -119,6 +125,7 @@ alignment = 1
 
 [node name="Petunjuk" type="Label" parent="." unique_id=1513066892]
 layout_mode = 1
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 18.0
@@ -130,6 +137,7 @@ label_settings = SubResource("LabelSettings_3cfdj")
 
 [node name="btn_lewat" type="Button" parent="." unique_id=1741964892]
 layout_mode = 1
+anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
@@ -148,6 +156,7 @@ flat = true
 
 [node name="Fade" type="ColorRect" parent="." unique_id=1549934115]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2

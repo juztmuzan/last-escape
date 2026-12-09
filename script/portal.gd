@@ -1,20 +1,19 @@
 extends Node2D
 
-@onready var prompt: Label = $Prompt
 @onready var base: AnimatedSprite2D = $Base
 @onready var active: AnimatedSprite2D = $Active
 @onready var fire: Sprite2D = $Fire
 
-var player_near: bool = false
+# Player yang sedang berdiri di depan portal (null kalau tidak ada)
+var player: CharacterBody2D = null
 
 func _ready() -> void:
-	prompt.visible = false
 	base.play("default")
 	update_portal_state()
 
 func _process(delta: float) -> void:
 	update_portal_state()
-	if player_near and Input.is_action_just_pressed("interact"):
+	if player and Input.is_action_just_pressed("interact"):
 		try_open()
 
 func update_portal_state() -> void:
@@ -34,14 +33,17 @@ func try_open() -> void:
 	if Controller.can_open_portal():
 		Controller.go_to_next_level()
 	else:
-		prompt.text = "Api belum padam: %d/%d" % [Controller.ember, Controller.required_ember]
+		# Pesan muncul di tulisan atas kepala player (tempat "Tekan E").
+		# Font ARCADECLASSIC tidak punya ":" dan "/", dan spasinya tipis,
+		# jadi pakai kata "dari" dan spasi dobel.
+		player.set_interaction_text("Api  belum  padam  %d  dari  %d" % [Controller.ember, Controller.required_ember])
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		player_near = true
+		player = body
 		body.show_interaction_prompt("Tekan E")
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		player_near = false
+		player = null
 		body.hide_interaction_prompt()

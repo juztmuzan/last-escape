@@ -136,3 +136,8 @@ func hide_interaction_prompt() -> void:
 	interaction_count -= 1
 	if interaction_count <= 0:
 		interaction_label.visible = false
+
+# Ganti tulisan yang sedang tampil (contoh: pesan portal) tanpa mengubah hitungan.
+func set_interaction_text(text: String) -> void:
+	if interaction_label and interaction_label.visible:
+		interaction_label.text = text
